@@ -1,6 +1,8 @@
+
 import { Routes } from '@angular/router';
 import { authGuard } from './core/guards/auth.guard';
 import { guestGuard } from './core/guards/guest.guard';
+import { adminGuard } from './core/guards/admin.guard';
 
 export const routes: Routes = [
   {
@@ -47,10 +49,17 @@ export const routes: Routes = [
         .then(m => m.DashboardComponent)
   },
   {
-    path: '',
-    redirectTo: '/auth/login',
-    pathMatch: 'full'
+    path: 'admin',
+    canActivate: [authGuard, adminGuard],
+    loadComponent: () =>
+      import('./features/admin/admin-dashboard/admin-dashboard.component')
+        .then(m => m.AdminDashboardComponent)
   },
+ {
+  path: '',
+  redirectTo: '/admin',
+  pathMatch: 'full'
+},
   {
     path: '**',
     redirectTo: '/auth/login'

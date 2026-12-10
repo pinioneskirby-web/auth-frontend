@@ -41,8 +41,18 @@ export class LoginComponent {
       email: email ?? '',
       password: password ?? ''
     }).subscribe({
-      next: () => {
-        this.router.navigate(['/dashboard']);
+      next: (authData) => {
+        console.log('LOGIN DATA:', authData);
+        console.log('USER ROLE:', authData.user.role);
+
+        if (authData.user.role?.toLowerCase() === 'admin') {
+          this.router.navigate(['/admin']);
+        } else {
+          this.router.navigate(['/dashboard']);
+        }
+      },
+      error: (err) => {
+        console.error('Login failed:', err);
       }
     });
   }

@@ -1,8 +1,19 @@
 
 <div class="auth-container">
+  <div class="auth-background-shape shape-one"></div>
+  <div class="auth-background-shape shape-two"></div>
+
   <div class="auth-card">
-    <h1>Welcome Back</h1>
-    <p class="subtitle">Sign in to your account</p>
+
+    <div class="auth-logo">
+      <span>A</span>
+    </div>
+
+    <div class="auth-heading">
+      <p class="welcome-tag">ADMINPANEL ACCOUNT</p>
+      <h1>Welcome Back</h1>
+      <p class="subtitle">Sign in to your account to continue.</p>
+    </div>
 
     @if (error()) {
       <div class="alert alert-error">
@@ -11,8 +22,9 @@
     }
 
     <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
       <div class="form-group">
-        <label for="email">Email</label>
+        <label for="email">Email Address</label>
         <input
           type="email"
           id="email"
@@ -20,6 +32,7 @@
           placeholder="you@example.com"
           [class.error]="f.email.touched && f.email.invalid"
         >
+
         @if (f.email.touched && f.email.invalid) {
           <small class="error-message">
             @if (f.email.errors?.['required']) {
@@ -38,9 +51,10 @@
           type="password"
           id="password"
           formControlName="password"
-          placeholder="••••••••"
+          placeholder="Enter your password"
           [class.error]="f.password.touched && f.password.invalid"
         >
+
         @if (f.password.touched && f.password.invalid) {
           <small class="error-message">
             @if (f.password.errors?.['required']) {
@@ -70,11 +84,21 @@
           Sign In
         }
       </button>
+
     </form>
+
+    <div class="auth-divider">
+      <span></span>
+      <small>OR</small>
+      <span></span>
+    </div>
 
     <p class="auth-footer">
       Don't have an account?
       <a routerLink="/auth/register" class="link">Sign up</a>
     </p>
+
+    <p class="auth-bottom">© 2026 AdminPanel. All rights reserved.</p>
+
   </div>
 </div>
