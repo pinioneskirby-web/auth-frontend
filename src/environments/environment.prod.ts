@@ -1,3 +1,4 @@
+// DEPLOYED (Vercel + Render)
 export const environment = {
   production: true,
   apiUrl: 'https://professional-boilerplate-uzlr.onrender.com/api',

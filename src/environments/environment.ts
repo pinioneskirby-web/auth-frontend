@@ -1,5 +1,6 @@
+// LOCAL (ng serve)
 export const environment = {
-  production: true,
-  apiUrl: 'https://professional-boilerplate-uzlr.onrender.com/api',
-  frontendUrl: 'https://auth-frontend-jade.vercel.app',
+  production: false,
+  apiUrl: 'http://localhost:3000/api', // usba ang port kung lahi imong local backend
+  frontendUrl: 'http://localhost:4200',
 };

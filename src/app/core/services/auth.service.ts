@@ -105,16 +105,16 @@ export class AuthService {
         }
       }),
       finalize(() => this.loadingSignal.set(false)),
-      // FIXED: always tell the user to verify their email first
-      map(() => ({
-        message: 'Registration successful! Please check your email and click the verification link before logging in.'
+      map(response => ({
+        message: response.data?.message || 'Registration successful'
       }))
     );
   }
 
   verifyEmail(token: string): Observable<{ message: string }> {
     return this.http.get<ApiResponse<null>>(
-      `${this.apiUrl}/auth/verify-email?token=${token}`
+      `${this.apiUrl}/auth/verify-email`,
+      { params: { token } }
     ).pipe(
       map(response => ({
         message: response.message || 'Email verified successfully'
@@ -197,7 +197,12 @@ export class AuthService {
   }
 
   private getStoredUser(): User | null {
-    const stored = localStorage.getItem('current_user');
-    return stored ? JSON.parse(stored) : null;
+    try {
+      const stored = localStorage.getItem('current_user');
+      return stored ? JSON.parse(stored) : null;
+    } catch {
+      localStorage.removeItem('current_user');
+      return null;
+    }
   }
 }
