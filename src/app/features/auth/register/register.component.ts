@@ -1,4 +1,3 @@
-
 import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
@@ -72,6 +71,7 @@ export class RegisterComponent {
     }).subscribe({
       next: (response) => {
         this.successMessage = response.message;
+        this.registerForm.reset();
       }
     });
   }
